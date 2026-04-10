@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Spotify Genre Segmentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background"></div>    
+<div class="overlay"></div>
+<div class="equalizer">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<header>
+    <h1>🎧 Spotify Genre Segmentation</h1>
+</header>
+
+<div class="container">
+
+    <!-- Input Box -->
+    <div class="card input-card">
+        <h2>Enter Song Details</h2>
+        <input type="text" id="song" placeholder="Song Name">
+        <input type="text" id="artist" placeholder="Artist Name">
+        <button onclick="predictGenre()">Predict Genre</button>
+    </div>
+
+    <!-- Output Box -->
+    <div class="card output-card">
+        <h2>Predicted Genre</h2>
+        <p id="result">Result will appear here...</p>
+    </div>
+
+    <!-- Genre Cards -->
+    <div class="genres">
+        <div class="genre-box rock">🎸 Rock</div>
+        <div class="genre-box pop">🎤 Pop</div>
+        <div class="genre-box jazz">🎷 Jazz</div>
+        <div class="genre-box edm">🎧 EDM</div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

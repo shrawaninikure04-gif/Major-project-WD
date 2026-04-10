@@ -1,0 +1,209 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    overflow: hidden;
+}
+
+/* 🔥 Moving Gradient Background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #1db954, #191414, #ff4b2b, #1db954);
+    background-size: 400% 400%;
+    animation: moveBG 10s infinite alternate;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(29,185,84,0.15), transparent 70%);
+    z-index: -1;
+}
+
+/* Blur Overlay */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(15px);
+    z-index: -1;
+}
+
+/* Animation */
+@keyframes moveBG {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-25%, -25%); }
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cards */
+.card {
+    margin: 15px;
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+}
+
+/* Different styles */
+.input-card {
+    background: rgba(0, 0, 0, 0.6);
+    border-left: 5px solid #1db954;
+}
+
+.output-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-right: 5px solid #ff4b2b;
+}
+
+/* Inputs */
+input {
+    margin: 10px;
+    padding: 10px;
+    width: 80%;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    background: #1db954;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Genre Boxes */
+.genres {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.genre-box {
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Different box styles */
+.rock {
+    background: linear-gradient(45deg, #ff0000, #800000);
+}
+
+.pop {
+    background: linear-gradient(45deg, #ff69b4, #ff1493);
+}
+
+.jazz {
+    background: linear-gradient(45deg, #8a2be2, #4b0082);
+}
+
+.edm {
+    background: linear-gradient(45deg, #00ffff, #008b8b);
+}
+
+.genre-box:hover {
+    transform: scale(1.1);
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 120%;
+    height: 120%;
+
+    background: 
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+        url('https://images.unsplash.com/photo-1511379938547-c1f69419868d');
+
+    background-size: cover;
+    background-position: center;
+
+    z-index: -2;
+
+    animation: smoothMove 30s ease-in-out infinite alternate;
+}
+
+/* Smooth movement */
+@keyframes smoothMove {
+    0% {
+        transform: scale(1) translate(0px, 0px);
+    }
+    25% {
+        transform: scale(1.05) translate(-20px, 10px);
+    }
+    50% {
+        transform: scale(1.08) translate(15px, -15px);
+    }
+    75% {
+        transform: scale(1.05) translate(-10px, 20px);
+    }
+    100% {
+        transform: scale(1.1) translate(10px, -10px);
+    }
+}
+
+/* 🎵 Equalizer Container */
+.equalizer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+
+    z-index: -1; /* stays behind content */
+    opacity: 0.6;
+}
+
+/* 🎶 Bars */
+.equalizer span {
+    width: 6px;
+    height: 40px;
+    background: #1db954;
+    border-radius: 5px;
+
+    animation: bounce 1.2s infinite ease-in-out;
+}
+
+/* Different animation delays for each bar */
+.equalizer span:nth-child(1) { animation-delay: 0s; }
+.equalizer span:nth-child(2) { animation-delay: 0.2s; }
+.equalizer span:nth-child(3) { animation-delay: 0.4s; }
+.equalizer span:nth-child(4) { animation-delay: 0.6s; }
+.equalizer span:nth-child(5) { animation-delay: 0.8s; }
+
+/* 🎼 Animation */
+@keyframes bounce {
+    0%, 100% {
+        height: 20px;
+    }
+    50% {
+        height: 100px;
+    }
+}
